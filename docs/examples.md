@@ -332,9 +332,10 @@ npm run dev
 
 ## Manneri Examples
 
-- [`packages/manneri/examples/browser-basic`](../packages/manneri/examples/browser-basic):
-  browser example for trying conversation pattern detection without connecting
-  to an LLM.
+- [`packages/manneri/examples/avatar-chat`](../packages/manneri/examples/avatar-chat):
+  chat with Miko and watch her expression and the meter change as replies repeat.
+- [`packages/manneri/examples/draft-review-basic`](../packages/manneri/examples/draft-review-basic):
+  check a draft reply for repetition before sending.
 
 ## Kizuna Examples
 
@@ -356,6 +357,8 @@ npm run dev
 
 ## Comment Intelligence Examples
 
+- [`packages/comment-intelligence/examples/avatar-chat-sample`](../packages/comment-intelligence/examples/avatar-chat-sample):
+  send a comment and see the verdict, reason and avatar reaction in the browser.
 - [`packages/comment-intelligence/examples/live-comment-filter-sample`](../packages/comment-intelligence/examples/live-comment-filter-sample):
   browser example for filtering live comments before sending selected comments
   to an LLM.

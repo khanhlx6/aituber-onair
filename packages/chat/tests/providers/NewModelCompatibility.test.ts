@@ -43,13 +43,16 @@ const jsonResponse = (data: unknown) =>
 const dataEvent = (data: unknown) => `data: ${JSON.stringify(data)}\n\n`;
 
 const routerModels = [
+  models.MODEL_OPENAI_GPT_6_3_ASTRA,
   models.MODEL_OPENAI_GPT_6_1_TERRA,
   models.MODEL_ANTHROPIC_CLAUDE_HAIKU_5_5,
   models.MODEL_OPENROUTER_DEEPSEEK_V4_1_FLASH_1017,
+  models.MODEL_OPENROUTER_DEEPSEEK_V4_1_FLASH_1214,
   models.MODEL_MOONSHOTAI_KIMI_K3_1_PRO,
   models.MODEL_MINIMAX_M3_1_FLASH,
   models.MODEL_UNBIASED_PARETO_26_10,
   models.MODEL_INCLUSIONAI_LING_3_0_FLASH_VL,
+  models.MODEL_INCLUSIONAI_LING_3_2_FLASH,
   models.MODEL_NEX_AGI_NEX_N2_5_PRO,
 
   models.MODEL_OPENAI_GPT_6_ASTRA,
@@ -788,6 +791,14 @@ describe('New model endpoint compatibility', () => {
           reasoning: { effort: 'minimal', exclude: true },
         });
       }
+      if (model === models.MODEL_OPENAI_GPT_6_3_ASTRA) {
+        expect(body).toMatchObject({
+          model: 'openai/gpt-6.3-astra',
+          reasoning: { effort: 'low', exclude: true },
+          tools: [{ type: 'function', function: { name: 'lookup' } }],
+          tool_choice: 'auto',
+        });
+      }
       const allowed = models.getOpenRouterSupportedReasoningEfforts(model);
       if (allowed.length) expect(allowed).toContain(body.reasoning.effort);
       else expect(body.reasoning?.effort).toBeUndefined();
@@ -839,6 +850,11 @@ describe('October explicit OpenRouter reasoning profiles', () => {
       defaultEffort: 'none',
     },
     {
+      model: models.MODEL_OPENROUTER_DEEPSEEK_V4_1_FLASH_1214,
+      efforts: ['none', 'low', 'high', 'max'],
+      defaultEffort: 'none',
+    },
+    {
       model: models.MODEL_MOONSHOTAI_KIMI_K3_1_PRO,
       efforts: ['none', 'low', 'high', 'max'],
       defaultEffort: 'none',
@@ -855,6 +871,11 @@ describe('October explicit OpenRouter reasoning profiles', () => {
     },
     {
       model: models.MODEL_INCLUSIONAI_LING_3_0_FLASH_VL,
+      efforts: [],
+      defaultEffort: undefined,
+    },
+    {
+      model: models.MODEL_INCLUSIONAI_LING_3_2_FLASH,
       efforts: [],
       defaultEffort: undefined,
     },

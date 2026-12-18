@@ -1,5 +1,11 @@
 # Inochi2D Chat
 
+### Chat 0.78.0
+
+Core 0.26.40 は Chat 0.78.0 と Voice 0.34.0 を使います。OpenRouter では `deepseek/deepseek-v4.1-flash-1214` と有料の `inclusionai/ling-3.2-flash` を使えます。どちらもテキスト・画像入力、ストリーミング、ツール呼び出しに対応します。Flash 1214 の推論の既定値は `none` で、Ling に推論レベルの設定はありません。DeepSeek の API を直接使う場合の `deepseek-flash` は、DeepSeek V4.1 Flash 1214 を指すようになりました。
+
+直接 Gemini API の `gemini-4-argon` と OpenRouter の `inclusionai/ling-3.0-flash-vl` は、新規の選択肢から外しました。2026年12月15日以降、[Google は Argon への直接リクエストを Carbon で処理し、Carbon の料金を適用します](https://aistudio.google.com/docs/deprecations)。OpenRouter の `google/gemini-4-argon` は引き続き使えます。
+
 ### Chat 0.77.0・Voice 0.34.0
 
 Core 0.26.39 は Chat 0.77.0 と Voice 0.34.0 を使います。OpenAI では `gpt-6.3-astra` を使えます。テキスト・画像入力、ストリーミング、ツール呼び出しに対応し、既定では Responses API と推論 `low` を使います。OpenRouter では、画像入力に対応する利用上限付きの無料モデル `meta/muse-ember-1.1:free` を使えます。
@@ -40,7 +46,7 @@ Mistral経由のDeepSeek V4.1 Flash 1017（`deepseek-v4-1-flash-1017`）は、�
 推論の制御は公開ドキュメントがないため送信しません。Mistralのツール呼び出しは後続リクエストでも継続できるよう修正しました。
 プロバイダーの初期モデルは変わりません。
 
-Gemini 4モデル（現在はArgon・Carbon・Hydrogen・Neon）は画像入力に対応する明示選択肢で、思考は必須です。
+Gemini 4モデル（現在はCarbon・Hydrogen・Neon、OpenRouter経由ではArgonも利用可）は画像入力に対応する明示選択肢で、思考は必須です。
 `low`（パッケージの初期値）・`medium`・`high`を選べます。プロバイダーの初期モデルは変わりません。
 Hydrogen（`gemini-4-hydrogen`、OpenRouterでは`google/gemini-4-hydrogen`）は、
 直接Gemini APIのレート制限付き無料枠で利用できます。OpenRouter版は有料です。
@@ -65,7 +71,7 @@ long decodeと自動継続生成は実装していません。
 詳しくは[Chatのドキュメント](../../../chat/README.ja.md)を参照してください。
 
 Claude Fable 5.2（`claude-fable-5-2`、OpenRouterでは`anthropic/claude-fable-5.2`）、
-Gemini 4 Argon（`gemini-4-argon`、OpenRouterでは`google/gemini-4-argon`）、
+Gemini 4 Argon（OpenRouterの`google/gemini-4-argon`）、
 Mistral版GLM-5.3 Flash（`zai-glm-5-3-flash`）を明示選択できます。いずれも画像入力に対応し、
 effort初期値は会話の応答時間を抑えるため`low`です。Fableはlow/medium/high/xhigh/max、
 Argonはlow/medium/high、Mistral版GLM Flashはlow/high/maxに対応します。
@@ -90,8 +96,8 @@ Mistral Medium 3.5、OpenRouter Mercury 2.5/3・Kimi K2.5・GPT Latestは新規�
 現在は Sakana AI と Sarashina が該当します。Sarashina の API キーは保護された
 バックエンドで管理し、Node.js などのサーバー環境から利用してください。
 
-Core 0.26.35は、公開済みのChat 0.74.0とVoice 0.32.0を利用します。
-DeepSeek-V4.1-Flash-1017には`deepseek-flash`を指定してください。
+Core 0.26.40は、公開済みのChat 0.78.0とVoice 0.34.0を利用します。
+DeepSeek-V4.1-Flash-1214には`deepseek-flash`を指定してください。
 同じIDのまま、提供元の更新によって利用するモデルが変わる場合があります。
 Fish AudioのModel欄では、単一話者・一括生成向けの`drama-3`と
 `drama-3-preview`を選択できます。プレビュー版は仕様や提供状況が変わる
@@ -130,13 +136,31 @@ Vite の development / preview proxy を使います。本番環境では API �
 
 - 聞き取り方: **一回だけ** は一度話すと送信して終わります。**継続して会話**
   は返答の生成と読み上げが終わると、また聞き取ります
-- 使うサービス: **ブラウザ**（Web Speech API）、**OpenAI**、**Gemini**。
+- **ブラウザ**（Web Speech API）、**Local Haas**、**Local Whisper**、**OpenAI**、
+  **Gemini**、**ローカルサーバー（OpenAI 互換）** から選べます。
   `@aituber-onair/transcription` を使い、話し終えて確定した文をそのまま送信します
 - OpenAI と Gemini は LLM 設定と同じ API キーを使い、メニューからも入力できます。
   キーはブラウザから各サービスへ直接送られるため、共有端末では使わないでください。
   聞き取り中は利用料金がかかります
 - OpenAI と Gemini は接続が済むまで声を受け付けません。マイクを押した直後は
   「接続しています」と表示され、話せる状態になると表示とボタンが切り替わります
+
+### ブラウザ内で文字起こしする
+
+マイク横の `⌃` から次のどちらかを選びます。音声認識用の API キーや
+ローカルサーバーは不要です。音声は端末内で処理し、確定した文章を
+チャットに送信します。チャットと読み上げには、それぞれの接続設定が必要です。
+
+- **Local Haas** は日本語専用です。自動モードでは WebGPU を優先し、
+  使えない場合は WASM に切り替わります。GPU をアバターの描画に使いたいときは
+  **CPU（WASM）** を選べます。初回はモデル約167 MiB と WASM 約23 MiB を取得します。
+- **Local Whisper** は WebGPU が必要です。初期設定は日本語です。
+  ほかの言語で話すときは **自動判定（多言語）** を選んでください。
+  モデルは Tiny（初期設定、約122 MB）、Base（約209 MB）、Small（約589 MB）から選べます。
+
+HTTPS または localhost で開き、マイクの使用を許可してください。初回はモデルを
+ダウンロードするため、「聞き取り中」と表示されてから話してください。
+公開時には Worker、WASM、ライセンス文書を含む `dist/transcription/` も配置してください。
 
 ## ランタイムとアセット
 

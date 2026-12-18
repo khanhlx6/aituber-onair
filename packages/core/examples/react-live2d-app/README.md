@@ -1,5 +1,18 @@
 # Live2D Chat
 
+### Chat 0.78.0
+
+Core 0.26.40 uses Chat 0.78.0 and Voice 0.34.0. OpenRouter chat supports
+`deepseek/deepseek-v4.1-flash-1214` and the paid `inclusionai/ling-3.2-flash`,
+both with text and image input, streaming, and tool calls. Flash 1214 reasoning
+defaults to `none`; Ling has no effort setting. The direct `deepseek-flash` ID
+now serves DeepSeek V4.1 Flash 1214.
+
+Direct `gemini-4-argon` and OpenRouter `inclusionai/ling-3.0-flash-vl` are no
+longer offered for new selection. From December 15, 2026,
+[Google routes direct Argon requests to Carbon at Carbon rates](https://aistudio.google.com/docs/deprecations).
+OpenRouter `google/gemini-4-argon` remains available.
+
 ### Chat 0.77.0 and Voice 0.34.0
 
 Core 0.26.39 uses Chat 0.77.0 and Voice 0.34.0. OpenAI chat supports
@@ -56,7 +69,7 @@ is an explicit public-preview option with image input, streaming, and tools;
 no reasoning control is sent because none is documented. Mistral tool calls
 now continue correctly in follow-up requests. Provider defaults are unchanged.
 
-Gemini 4 models (currently Argon, Carbon, Hydrogen, and Neon) are explicit,
+Gemini 4 models (currently Carbon, Hydrogen, and Neon; Argon via OpenRouter) are explicit,
 image-capable choices with mandatory thinking. Select `low` (package default),
 `medium`, or `high`; provider default models are unchanged.
 Hydrogen (`gemini-4-hydrogen`, OpenRouter `google/gemini-4-hydrogen`) is
@@ -86,7 +99,7 @@ file inputs are not added. See the [Chat documentation](../../../chat/README.md)
 
 Claude Fable 5.2
 (`claude-fable-5-2`, OpenRouter `anthropic/claude-fable-5.2`), Gemini 4 Argon
-(`gemini-4-argon`, OpenRouter `google/gemini-4-argon`), and Mistral-hosted
+(OpenRouter `google/gemini-4-argon`), and Mistral-hosted
 GLM-5.3 Flash (`zai-glm-5-3-flash`) are explicit image-capable options.
 Fable and Argon support low/medium/high effort; Fable also supports xhigh/max.
 Mistral GLM Flash supports low/high/max. All three start at low for responsive
@@ -114,8 +127,8 @@ Providers whose APIs must not be called directly from this browser example are
 shown disabled: currently Sakana AI and Sarashina. Sarashina API keys must stay
 on a protected backend; use a Node/backend integration.
 
-Core 0.26.35 uses published Chat 0.74.0 and Voice 0.32.0. Select
-`deepseek-flash` for DeepSeek-V4.1-Flash-1017; this rolling API ID follows
+Core 0.26.40 uses published Chat 0.78.0 and Voice 0.34.0. Select
+`deepseek-flash` for DeepSeek-V4.1-Flash-1214; this rolling API ID follows
 provider updates. Fish Audio's Model selector includes `drama-3` and
 `drama-3-preview` for one-shot, single-speaker speech. The preview may change;
 `s2-pro` remains the default. Voice 0.27.0's empty-audio and Piper Plus model
@@ -218,7 +231,7 @@ and service options. The choices are saved in the browser.
 - Listening mode: **一回だけ** (once) sends one utterance and stops.
   **継続して会話** (continuous) listens again after the reply has been generated
   and spoken
-- Service: **ブラウザ** (Web Speech API), **OpenAI**, **Gemini**, or
+- Service: **ブラウザ** (Web Speech API), **Local Haas**, **Local Whisper**, **OpenAI**, **Gemini**, or
   **ローカルサーバー（OpenAI 互換）** (local server). The example
   uses `@aituber-onair/transcription` and sends each confirmed utterance as a
   chat message
@@ -228,6 +241,27 @@ and service options. The choices are saved in the browser.
 - OpenAI and Gemini do not accept audio until the connection is ready. Right
   after pressing the microphone the form shows a connecting status, and the
   button changes once you can speak
+
+### Transcribe in the browser
+
+Open the `⌃` menu next to the microphone. Both options process audio on the
+device without a transcription API key or server. The app sends the final
+text to the configured chat provider. Chat and speech synthesis still use
+their own settings.
+
+- **Local Haas** recognizes Japanese. Auto prefers WebGPU and falls back to
+  WASM. Choose **CPU（WASM）** to reserve the GPU for the avatar. The first
+  run downloads about 167 MiB of model data and 23 MiB of WASM.
+- **Local Whisper** requires WebGPU. It defaults to Japanese. For other
+  languages, select **自動判定（多言語）** to detect the language automatically.
+  Choose Tiny (default, about 122 MB), Base (209 MB), or Small (589 MB).
+
+Use HTTPS or localhost and grant microphone permission. On first use, wait for
+the download and initialization to finish before speaking (「聞き取り中」).
+Deploy the entire `dist/transcription/` directory with the app to include
+the workers, WASM and license notices.
+
+### Use a local server
 
 For a server that accepts multipart `POST /v1/audio/transcriptions` and returns
 JSON with a `text` string, select **ローカルサーバー（OpenAI 互換）** in the mic

@@ -65,16 +65,16 @@ test('generated templates use published dependency ranges', async () => {
     const packageJson = JSON.parse(
       await readFile(path.join(templateRoot, template, 'package.json'), 'utf8'),
     );
-    assert.equal(packageJson.dependencies['@aituber-onair/core'], '^0.26.39');
+    assert.equal(packageJson.dependencies['@aituber-onair/core'], '^0.26.41');
     assert.equal(
       packageJson.dependencies['@aituber-onair/comment-intelligence'],
-      '^0.0.9',
+      '^0.0.10',
     );
     assert.equal(packageJson.dependencies['@aituber-onair/manneri'], '^0.4.0');
     assert.equal(packageJson.dependencies['@aituber-onair/kizuna'], '^0.0.4');
     assert.equal(
       packageJson.dependencies['@aituber-onair/transcription'],
-      '^0.0.4',
+      '^0.0.5',
     );
   }
 });

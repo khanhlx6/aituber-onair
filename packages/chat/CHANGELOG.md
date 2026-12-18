@@ -1,5 +1,38 @@
 # @aituber-onair/chat
 
+## Unreleased
+
+### Added
+
+- Add GPT-6.3 Astra as an opt-in OpenRouter model with image input, streaming,
+  and function tools. Reasoning defaults to `low`; provider defaults
+  are unchanged.
+
+## 0.79.0
+
+### Added
+
+- Add a Strata preset for local OpenAI-compatible servers. The React example
+  keeps Strata and llama.cpp selections distinct even when their URLs match.
+
+## 0.78.0
+
+### Added
+
+- Add DeepSeek V4.1 Flash 1214 and paid Ling 3.2 Flash as opt-in OpenRouter
+  models for text, images, streaming, and tools. Flash 1214 defaults to
+  `none` reasoning. Ling omits reasoning effort and token budget.
+
+### Changed
+
+- Update the direct DeepSeek Flash label to 1214. The rolling `deepseek-flash`
+  ID and all provider defaults are unchanged.
+
+### Deprecated
+
+- Remove direct Gemini 4 Argon and OpenRouter Ling 3.0 Flash VL from model
+  lists and selectors while retaining their exports.
+
 ## 0.77.0
 
 ### Added
